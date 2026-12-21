@@ -2,8 +2,20 @@
 <html>
     <head>
         <title>Test</title>
+        <script>
+			window.addEventListener("load", () => {
+				const q = new URLSearchParams(window.location.search).get('q');
+				document.getElementById('fr1').src = 'https://www.youtube.com/embed/' + q + '?autoplay=1';
+			});
+        </script>
     </head>
     <body>
-		Hello worl
+		<iframe
+			id="fr1"
+			src=""
+			title='Youtube Embed'
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			iframe.referrerpolicy = 'strict-origin-when-cross-origin'>
+		</iframe>
     </body>
 </html>
