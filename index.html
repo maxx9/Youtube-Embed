@@ -27,9 +27,9 @@
         	}
 
 			window.addEventListener("load", () => {
-				const q = new URLSearchParams(window.location.search).get('q');
+				const v = new URLSearchParams(window.location.search).get('v');
 				const frame = document.getElementById('frame1');
-				frame.src = 'https://www.youtube.com/embed/' + q + '?autoplay=1';
+				frame.src = 'https://www.youtube.com/embed/' + v + '?autoplay=1';
 				frame.onload = function () { notifyParent(); };
 			});
         </script>
