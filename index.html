@@ -3,15 +3,11 @@
     <head>
         <title>YouTube Embed</title>
         <script>
-        	function notifyParent() {
-				window.parent.postMessage({action: "runNextFrame",}, "*");
-        	}
-
 			window.addEventListener("load", () => {
 				const v = new URLSearchParams(window.location.search).get('v');
 				const frame = document.getElementById('frame1');
 				frame.src = 'https://www.youtube.com/embed/' + v + '?autoplay=1';
-				frame.onload = function () { notifyParent(); };
+				frame.onload = function () { window.parent.postMessage({action: "runNextFrame",}, "*"); };
 			});
         </script>
     </head>
